@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair We Are of Cincinnati &mdash; Serving the West Side Since 1992</title>
+<meta name="description" content="Hair We Are of Cincinnati is a neighborhood salon offering hair, nail, and skin services on the west side since 1992. Walk-ins welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ivory:#F7F3EA;
+    --ivory-deep:#EFE7D6;
+    --pine:#1F3B30;
+    --pine-deep:#152A22;
+    --pine-mid:#2C5245;
+    --brass:#B4863F;
+    --brass-light:#D9B577;
+    --brass-dark:#8C5F2B;
+    --blush:#C08078;
+    --ink:#25201A;
+    --ink-soft:#564E44;
+    --card:#FFFEFB;
+    --line: rgba(31,59,48,0.14);
+    --shadow: 0 12px 30px -18px rgba(21,42,34,0.35);
+    --radius: 4px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--pine-deep);
+    margin:0 0 0.4em;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  p{margin:0 0 1em;}
+
+  a{color:inherit;}
+
+  img{max-width:100%; display:block;}
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--green-deep);
+    font-weight:600;
+    margin-bottom:0.7em;
+    display:inline-block;
+  }
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  section{
+    scroll-margin-top:84px;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--green);
+    outline-offset:3px;
+  }
+
+  /* ---------- Header ---------- */
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(247,243,234,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+
+  .brand{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.28rem;
+    color:var(--pine-deep);
+    text-decoration:none;
+    /* align-items:center; */
+    line-height:1.1;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .brand span{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-top:2px;
+  }
+
+  .brand img{
+    height:4em;
+    display:block;
+    object-fit:cover;
+  }
+
+  nav.primary-nav{
+    display:flex;
+    align-items:center;
+    gap:30px;
+  }
+  nav.primary-nav a{
+    text-decoration:none;
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--ink-soft);
+    position:relative;
+    padding:4px 0;
+  }
+  nav.primary-nav a:hover{
+    color:var(--pine-deep);
+    text-decoration:underline;
+  }
+
+  .call-btn{
+    background:var(--pine);
+    color:var(--ivory) !important;
+    padding:10px 20px;
+    border-radius:var(--radius);
+    font-weight:600 !important;
+    font-size:0.85rem !important;
+    white-space:nowrap;
+    transition:background 0.2s ease;
+  }
+  .call-btn:hover{background:var(--pine-deep);}
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:0px solid var(--line);
+    border-radius:var(--radius);
+    width:42px;
+    height:38px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after{
+    content:'';
+    display:block;
+    width:18px;
+    height:2px;
+    background:var(--pine-deep);
+    position:relative;
+    transition:transform 0.2s ease, opacity 0.2s ease;
+  }
+  .menu-toggle span::before{position:absolute; top:-6px;}
+  .menu-toggle span::after{position:absolute; top:6px;}
+
+  /* ---------- Hero ---------- */
+
+  .hero{
+    position:relative;
+    /* background:var(--pine); */
+    background-image: linear-gradient(rgba(31,59,48,0.75), rgba(31,59,48,0.75)), url('media/team.jpg');
+    background-size:cover;
+    background-position: 10% 30%;
+    color:var(--ivory);
+    overflow:hidden;
+    padding:6em 0 4em;
+  }
+  /* .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(100deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 1px, transparent 1px, transparent 34px);
+    pointer-events:none;
+  } */
+  .hero-inner{
+    position:relative;
+    max-width:720px;
+  }
+  .hero .eyebrow{color:var(--green);}
+  .hero h1{
+    color:var(--ivory);
+    font-size:clamp(2.3rem, 5vw, 3.4rem);
+    line-height:1.08;
+    max-width:14ch;
+  }
+  .hero p.lead{
+    font-size:1.12rem;
+    color:rgba(247,243,234,0.86);
+    max-width:46ch;
+    margin-bottom:2em;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:2.4em;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:var(--radius);
+    font-weight:600;
+    text-decoration:none;
+    font-size:0.95rem;
+    transition:all 0.2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--brass);
+    color:var(--ivory-deep);
+  }
+
+  .btn-primary:hover{background:var(--brass-dark);}
+  .btn-outline{
+    border-color:rgba(247,243,234,0.4);
+    color:var(--ivory);
+  }
+  .btn-outline:hover{border-color:var(--ivory); background:rgba(247,243,234,0.08);}
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:32px;
+    font-size:0.88rem;
+    color:rgba(247,243,234,0.75);
+    border-top:1px solid rgba(247,243,234,0.18);
+    padding-top:1.6em;
+  }
+  .hero-meta strong{
+    display:block;
+    color:var(--ivory);
+    font-family:'Fraunces',serif;
+    font-size:1.05rem;
+    font-weight:500;
+  }
+
+  /* ---------- Wave divider ---------- */
+
+  .wave{
+    display:block;
+    width:100%;
+    height:34px;
+  }
+  .wave-pine-to-ivory path{fill:var(--ivory);}
+  .wave-ivory-to-pine path{fill:var(--pine);}
+
+  /* ---------- Section spacing ---------- */
+
+  .section{
+    padding:88px 0;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head.center{
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+  }
+  .section-alt{
+    background:var(--ivory-deep);
+  }
+
+  /* ---------- About / quick facts ---------- */
+
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:64px;
+    align-items:start;
+  }
+  .about-grid p{
+    font-size:1.04rem;
+    color:var(--ink-soft);
+  }
+  .facts{
+    display:grid;
+    gap:22px;
+  }
+  .fact{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .fact-mark{
+    font-family:'Fraunces',serif;
+    font-size:1.5rem;
+    color:var(--green-deep);
+    line-height:1;
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .fact h3{
+    font-size:1rem;
+    margin-bottom:0.25em;
+  }
+  .fact p{
+    margin:0;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Services ---------- */
+
+  .tab-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    padding:11px 22px;
+    border-radius:999px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.88rem;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .tab-btn:hover{border-color:var(--green);}
+  .tab-btn.active{
+    background:var(--pine);
+    border-color:var(--pine);
+    color:var(--ivory);
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block; animation:fadein 0.35s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .menu-groups{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px 56px;
+  }
+  .menu-group h3{
+    font-size:1.15rem;
+    padding-bottom:12px;
+    margin-bottom:8px;
+    border-bottom:2px solid var(--green);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .menu-group h3 small{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .menu-row{
+    display:flex;
+    align-items:flex-end;
+    gap:8px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .menu-row:last-child{border-bottom:none;}
+  .menu-item{
+    font-size:0.96rem;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .menu-fill{
+    flex:1;
+    border-bottom:1px dotted var(--green);
+    opacity:0.55;
+    margin-bottom:5px;
+    min-width:12px;
+  }
+  .menu-price{
+    font-weight:600;
+    color:var(--pine-deep);
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .menu-note{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    margin-top:14px;
+    font-style:italic;
+  }
+  .gift-note{
+    margin-top:52px;
+    text-align:center;
+    padding:26px;
+    border:1px dashed var(--green);
+    border-radius:var(--radius);
+    background:var(--card);
+  }
+  .gift-note p{margin:0; font-family:'Fraunces',serif; font-size:1.15rem; color:var(--pine-deep);}
+
+  /* ---------- Products ---------- */
+
+  .brand-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .brand-pill{
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:16px 26px;
+    border-radius:var(--radius);
+    font-family:'Fraunces',serif;
+    font-size:1.05rem;
+    color:var(--pine-deep);
+    font-weight:500;
+  }
+
+  /* ---------- Team ---------- */
+
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:26px;
+  }
+  .team-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 26px;
+  }
+  .avatar{
+    width: 7em;
+    height: 10em;
+    overflow:hidden;
+    margin-bottom:16px;
+    /* border:2px solid var(--brass-light); */
+    padding:2px;
+    background:var(--card);
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    /* border-radius:50%; */
+    display:block;
+  }
+  .team-card h3{
+    font-size:1.15rem;
+    margin-bottom:0.15em;
+  }
+  .role-tag{
+    display:block;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--green-deep);
+    font-weight:600;
+    margin-bottom:0.9em;
+  }
+  .team-card p{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- News ---------- */
+
+  .news-wrap{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .news-copy p{
+    color:var(--ink-soft);
+    font-size:1.02rem;
+  }
+  .fb-embed-frame{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px;
+    box-shadow:var(--shadow);
+  }
+  .fb-fallback{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin-top:14px;
+  }
+
+  /* ---------- Contact / footer ---------- */
+
+  .contact-section{
+    background:var(--pine);
+    color:var(--ivory);
+  }
+  .contact-section h2{color:var(--ivory);}
+  .contact-section .eyebrow{color:var(--green);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .contact-list{
+    list-style:none;
+    padding:0;
+    margin:0 0 28px;
+  }
+  .contact-list li{
+    padding:16px 0;
+    border-bottom:1px solid rgba(247,243,234,0.16);
+    display:flex;
+    gap:16px;
+  }
+  .contact-list li:first-child{padding-top:0;}
+  .contact-label{
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--green);
+    font-weight:600;
+    width:90px;
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .contact-value{
+    font-family:'Fraunces',serif;
+    font-size:1.15rem;
+  }
+  .contact-value a{text-decoration:none;}
+  .contact-value a:hover{color:var(--green);}
+  .map-frame{
+    border:1px solid rgba(247,243,234,0.18);
+    border-radius:var(--radius);
+    overflow:hidden;
+    height:340px;
+  }
+  .map-frame iframe{width:100%; height:100%; border:0;}
+
+  footer{
+    background:var(--pine-deep);
+    color:rgba(247,243,234,0.6);
+    padding:26px 0;
+    font-size:0.82rem;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 860px){
+    .about-grid, .news-wrap, .contact-grid{grid-template-columns:1fr;}
+    .menu-groups{grid-template-columns:1fr;}
+  }
+
+  @media (max-width: 720px){
+    nav.primary-nav{
+      position:fixed;
+      top:65px;
+      left:0;
+      right:0;
+      background:var(--ivory);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:22px 0px 28px 0px;
+      gap:0px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-8px);
+      opacity:0;
+      pointer-events:none;
+      transition:all 0.2s ease;
+    }
+    nav.primary-nav.open{
+      height:calc(100vh);
+      transform:translateY(3em);
+      opacity:1;
+      pointer-events:auto;
+    }
+    nav.primary-nav a{
+      font-size:1.05rem;
+      width:100%;
+      padding:3em 3em 3em 3em;
+    }
+    nav.primary-nav a:hover{background:var(--ivory-deep); text-decoration: none;}
+
+    .menu-toggle{display:flex;}
+    .call-btn{order:3; margin-top:6px;}
+    .hero{padding:70px 0 60px;}
+    .section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand"><img src="media/logov2.svg" alt="Hair We Are of Cincinnati logo">
+      <!-- Hair We Are -->
+      <!-- <span>Of Cincinnati</span> -->
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+    </button>
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <!-- <span class="eyebrow">Est. 1992</span> -->
+    <h1>Serving the West Side since 1992</h1>
+    <p class="lead">Welcome to <i>Hair We Are</i> of Cincinnati.</p>
+    <div class="hero-actions">
+      <a href="tel:5139410440" class="btn btn-primary">Call (513) 941-0440</a>
+      <a href="#contact" class="btn btn-outline">Get directions</a>
+    </div>
+    <div class="hero-meta">
+      <div>
+        <strong>1992</strong>
+        established in Cincinnati
+      </div>
+      <div>
+        <strong>Walk-ins</strong>
+        welcome, appointments preferred
+      </div>
+      <div>
+        <strong>6111 Cleves Warsaw Pike</strong>
+        Cincinnati, OH 45233
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave wave-pine-to-ivory" viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,20 C150,45 350,-5 500,20 C650,45 850,-5 1000,20 C1080,32 1140,32 1200,20 L1200,40 L0,40 Z"></path>
+</svg>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About us</span>
+      <h2>Three decades in Cincinnati.</h2>
+      <p>The west side's neighborhood salon operating since 1992.  We are proud to be woman owned.</p>
+      <p>Walk-ins are always welcome, but we recommend calling ahead for an appointment so we can get you in with the stylist you love. Gift certificates are available.  Perfect for birthdays, holidays, or just because.</p>
+    </div>
+    <div class="facts">
+      <div class="fact">
+        <span class="fact-mark">&mdash;</span>
+        <div>
+          <h3>Family-run since 1992</h3>
+          <p>Three generations of west side clients, one neighborhood salon.</p>
+        </div>
+      </div>
+      <div class="fact">
+        <span class="fact-mark">&mdash;</span>
+        <div>
+          <h3>Walk-ins welcome</h3>
+          <p>Appointments are preferred, but we'll always try to fit you in.</p>
+        </div>
+      </div>
+      <div class="fact">
+        <span class="fact-mark">&mdash;</span>
+        <div>
+          <h3>Gift certificates</h3>
+          <p>Available in any amount, for any service in the salon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Services</span>
+      <h2>Our menu</h2>
+      <p style="color:var(--ink-soft)">Prices below are starting rates &mdash; your stylist will confirm final pricing during consultation.</p>
+    </div>
+
+    <div class="tab-row" role="tablist" aria-label="Service categories">
+      <button class="tab-btn active" data-tab="hair" role="tab" aria-selected="true">Hair</button>
+      <button class="tab-btn" data-tab="nailskin" role="tab" aria-selected="false">Nail &amp; Skin</button>
+      <button class="tab-btn" data-tab="products" role="tab" aria-selected="false">Products</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-hair" role="tabpanel">
+      <div class="menu-groups">
+        <div class="menu-group">
+          <h3>Women's <small>Starting at</small></h3>
+          <div class="menu-row"><span class="menu-item">Women's Cut</span><span class="menu-fill"></span><span class="menu-price">$32</span></div>
+          <div class="menu-row"><span class="menu-item">Women's Cut &amp; Finish</span><span class="menu-fill"></span><span class="menu-price">$42</span></div>
+          <div class="menu-row"><span class="menu-item">Bang Trim</span><span class="menu-fill"></span><span class="menu-price">$8</span></div>
+          <div class="menu-row"><span class="menu-item">Style</span><span class="menu-fill"></span><span class="menu-price">$22</span></div>
+          <div class="menu-row"><span class="menu-item">Roller Set</span><span class="menu-fill"></span><span class="menu-price">$22</span></div>
+          <div class="menu-row"><span class="menu-item">Design Cut &amp; Roller Set</span><span class="menu-fill"></span><span class="menu-price">$44</span></div>
+          <div class="menu-row"><span class="menu-item">Formal Styles</span><span class="menu-fill"></span><span class="menu-price">$70</span></div>
+          <div class="menu-row"><span class="menu-item">Hair Color &amp; Blow Dry</span><span class="menu-fill"></span><span class="menu-price">$65</span></div>
+          <div class="menu-row"><span class="menu-item">Hair Color, Cut &amp; Blow Dry</span><span class="menu-fill"></span><span class="menu-price">$85</span></div>
+          <div class="menu-row"><span class="menu-item">Full Foil Highlight, Cut &amp; Blow Dry</span><span class="menu-fill"></span><span class="menu-price">$115</span></div>
+          <div class="menu-row"><span class="menu-item">Partial Foil Highlight, Cut &amp; Blow Dry</span><span class="menu-fill"></span><span class="menu-price">$100</span></div>
+          <div class="menu-row"><span class="menu-item">Balayage</span><span class="menu-fill"></span><span class="menu-price">$150</span></div>
+          <div class="menu-row"><span class="menu-item">Add a Color</span><span class="menu-fill"></span><span class="menu-price">$15 / color</span></div>
+          <div class="menu-row"><span class="menu-item">Corrective Color*</span><span class="menu-fill"></span><span class="menu-price">$125</span></div>
+          <div class="menu-row"><span class="menu-item">Permanent Wave &amp; Finish</span><span class="menu-fill"></span><span class="menu-price">$70</span></div>
+          <div class="menu-row"><span class="menu-item">Permanent Wave, Cut &amp; Finish</span><span class="menu-fill"></span><span class="menu-price">$85</span></div>
+          <div class="menu-row"><span class="menu-item">Hair Relaxing*</span><span class="menu-fill"></span><span class="menu-price">$60 / hr</span></div>
+          <div class="menu-row"><span class="menu-item">Keratin Complex Smoothing Treatment</span><span class="menu-fill"></span><span class="menu-price">$250</span></div>
+          <div class="menu-row"><span class="menu-item">Keratin Complex Express Blowout</span><span class="menu-fill"></span><span class="menu-price">$125</span></div>
+          <p class="menu-note">* By consultation only</p>
+        </div>
+
+        <div>
+          <div class="menu-group" style="margin-bottom:40px;">
+            <h3>Men's <small>Starting at</small></h3>
+            <div class="menu-row"><span class="menu-item">Haircut</span><span class="menu-fill"></span><span class="menu-price">$22</span></div>
+            <div class="menu-row"><span class="menu-item">Beard Trim</span><span class="menu-fill"></span><span class="menu-price">$8</span></div>
+            <div class="menu-row"><span class="menu-item">Mustache Trim</span><span class="menu-fill"></span><span class="menu-price">$8</span></div>
+            <div class="menu-row"><span class="menu-item">Highlight &amp; Haircut</span><span class="menu-fill"></span><span class="menu-price">$55</span></div>
+            <div class="menu-row"><span class="menu-item">Hair Color &amp; Haircut</span><span class="menu-fill"></span><span class="menu-price">$50</span></div>
+          </div>
+
+          <div class="menu-group">
+            <h3>Children's <small>Starting at</small></h3>
+            <div class="menu-row"><span class="menu-item">Up to 7 Years Old**</span><span class="menu-fill"></span><span class="menu-price">$14</span></div>
+            <div class="menu-row"><span class="menu-item">8 to 15 Years Old**</span><span class="menu-fill"></span><span class="menu-price">$17</span></div>
+            <div class="menu-row"><span class="menu-item">Blow Dry &amp; Finish</span><span class="menu-fill"></span><span class="menu-price">+$10</span></div>
+            <p class="menu-note">** Wet cut only</p>
+          </div>
+        </div>
+      </div>
+      <div class="gift-note"><p>Gift certificates available</p></div>
+    </div>
+
+    <div class="tab-panel" id="panel-nailskin" role="tabpanel">
+      <div class="menu-groups">
+        <div class="menu-group">
+          <h3>Nails <small>Starting at</small></h3>
+          <div class="menu-row"><span class="menu-item">Shellac Manicure</span><span class="menu-fill"></span><span class="menu-price">$37</span></div>
+          <div class="menu-row"><span class="menu-item">Spa Manicure</span><span class="menu-fill"></span><span class="menu-price">$32</span></div>
+          <div class="menu-row"><span class="menu-item">Nails on the Go</span><span class="menu-fill"></span><span class="menu-price">$22</span></div>
+          <div class="menu-row"><span class="menu-item">Polish Change</span><span class="menu-fill"></span><span class="menu-price">$12</span></div>
+          <div class="menu-row"><span class="menu-item">Nail Art</span><span class="menu-fill"></span><span class="menu-price">$3&ndash;$5 / nail</span></div>
+          <div class="menu-row"><span class="menu-item">Spa Pedicure</span><span class="menu-fill"></span><span class="menu-price">$54</span></div>
+          <div class="menu-row"><span class="menu-item">Toes on the Go</span><span class="menu-fill"></span><span class="menu-price">$37</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>Skin <small>Starting at</small></h3>
+          <div class="menu-row"><span class="menu-item">Eyebrow Waxing</span><span class="menu-fill"></span><span class="menu-price">$14</span></div>
+          <div class="menu-row"><span class="menu-item">Lip Waxing</span><span class="menu-fill"></span><span class="menu-price">$10</span></div>
+          <div class="menu-row"><span class="menu-item">Full Facial Waxing</span><span class="menu-fill"></span><span class="menu-price">$30</span></div>
+        </div>
+      </div>
+      <div class="gift-note"><p>Gift certificates available in any denomination</p></div>
+    </div>
+
+    <div class="tab-panel" id="panel-products" role="tabpanel">
+      <p style="color:var(--ink-soft); max-width:60ch; margin-bottom:26px;">We carry professional hair care lines recommended by our stylists. Ask your stylist which products are right for your hair.</p>
+      <div class="brand-row">
+        <span class="brand-pill">ColorProof</span>
+        <span class="brand-pill">Keune</span>
+        <span class="brand-pill">Paul Mitchell</span>
+        <span class="brand-pill">Keratin Complex</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Our team</span>
+      <h2>Meet the people behind the chair.</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar"><img src="media/shari.jpg" alt="Shari, owner of Hair We Are of Cincinnati"></div>        
+          <h3>Shari</h3>
+        <span class="role-tag">Owner</span>
+        <p>With 30+ years as a stylist including many aspects of the beauty industry, I am proud to be the owner of Hair We Are! I invite you to meet our staff and enjoy an exceptional experience at our salon!</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/kim.jpg" alt="Kim, stylist at Hair We Are of Cincinnati"></div>
+        <h3>Kim</h3>
+        <span class="role-tag">Stylist since 1996</span>
+        <p>I have been at Hair We Are since 1996 and I enjoy meeting new people and designing a style that matches their personality and lifestyle.  I particularly love short hairstyles and adding highlights for a little extra pizzazz!</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/ariel.jpg" alt="Ariel, stylist at Hair We Are of Cincinnati"></div>     
+        <h3>Ariel</h3>
+        <span class="role-tag">Stylist</span>
+        <p>My passion for hair color makes me eager to learn new techniques to help clients find what suits them best! I love making my clients feel better about themselves when they leave my chair.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/lori.jpg" alt="Lori, stylist at Hair We Are of Cincinnati"></div>
+        <h3>Lori</h3>
+        <span class="role-tag">Stylist, 19 years</span>
+        <p>I’m happy to be back at Hair We Are in a positive team atmosphere! I have been a hairstylist for 19 years. I enjoy going to education classes to help customize each guest’s hairstyle!</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/krystina.jpg" alt="Krystina, stylist at Hair We Are of Cincinnati"></div>
+        <h3>Krystina</h3>
+        <span class="role-tag">Stylist since 2012</span>
+        <p>My passion for hair started when I was a little girl and my dream finally came true in 2012. I love seeing all of my clients smiling and happy as they leave the salon. My favorite thing is color, especially all the fun, crazy colors! I can’t wait to meet new people and build more friendships.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/beth.jpg" alt="Beth, stylist at Hair We Are of Cincinnati"></div>
+        <h3>Beth</h3>
+        <span class="role-tag">Stylist, 30+ years</span>
+        <p>I am excited to bring my 30+ years of experience to Hair We Are.  I love helping my customers make the best choice for their hair care needs and achieving their desired look.
+        </p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/brenda.jpg" alt="Brenda, stylist at Hair We Are of Cincinnati"></div>
+        <h3>Brenda</h3>
+        <span class="role-tag">Stylist, 45 years</span>
+        <p>My name is Brenda and I am excited to join the Hair We Are Team. I have been a hairstylist for 45 years and previously owned my own salon for the past 32 years. I love helping my clients achieve their best look through color and haircuts. Looking forward to seeing all of my clients at Hair We Are.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/marisa.jpg" alt="Marisa, nail technician at Hair We Are of Cincinnati"></div>
+        <h3>Marisa</h3>
+        <span class="role-tag">Nail Technician</span>
+        <p>I strive to be the best nail technician I can be whether that means taking classes for new techniques, trying new products, and keeping up with the latest sanitation methods. I pride myself on my spa pedicures and my creativity with nail art.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="news">
+  <div class="wrap news-wrap">
+    <div class="news-copy">
+      <span class="eyebrow">News</span>
+      <h2>What's happening at the salon</h2>
+      <p>We share our latest promotions, product restocks, and salon news on Facebook. Follow along, or check back here for the latest posts.</p>
+      <a class="btn btn-primary" style="color:var(--ivory); background:var(--pine);" href="https://www.facebook.com/people/Hair-We-Are/100063529332340/" target="_blank" rel="noopener">Visit our Facebook page</a>
+    </div>
+<!-- <div style="max-width:500px; margin:0 auto;">
+  <iframe
+    src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fpeople%2FHair-We-Are%2F100063529332340%2F&tabs=timeline&width=500&height=600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+    width="500"
+    height="600"
+    style="border:none; overflow:hidden; max-width:100%;"
+    scrolling="no"
+    frameborder="0"
+    allowfullscreen="true"
+    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+  </iframe>
+</div> -->
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Visit us</span>
+      <h2>Stop by, or give us a call.</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Phone</span>
+          <span class="contact-value"><a href="tel:5139410440">(513) 941-0440</a></span>
+        </li>
+        <li>
+          <span class="contact-label">Address</span>
+          <span class="contact-value">6111 Cleves Warsaw Pike<br>Cincinnati, OH 45233</span>
+        </li>
+        <li>
+          <span class="contact-label">Hours</span>
+          <span class="contact-value" style="font-size:1rem; font-family:'Inter',sans-serif;">Walk-ins welcome &mdash; call ahead for hours and appointments.</span>
+        </li>
+      </ul>
+      <a href="tel:5139410440" class="btn btn-primary">Call (513) 941-0440</a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=6111+Cleves+Warsaw+Pike,+Cincinnati,+OH+45233&output=embed"
+        loading="lazy"
+        title="Map to Hair We Are of Cincinnati"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; <span id="year"></span> Hair We Are of Cincinnati</span>
+    <span>6111 Cleves Warsaw Pike, Cincinnati, OH 45233 &middot; (513) 941-0440</span>
+  </div>
+</footer>
+
+<!-- <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script> -->
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('primaryNav');
+  toggle.addEventListener('click', function(){
+    var isOpen = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  nav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var tabs = document.querySelectorAll('.tab-btn');
+  var panels = {
+    hair: document.getElementById('panel-hair'),
+    nailskin: document.getElementById('panel-nailskin'),
+    products: document.getElementById('panel-products')
+  };
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      Object.values(panels).forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      panels[btn.dataset.tab].classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
